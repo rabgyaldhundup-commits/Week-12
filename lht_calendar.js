@@ -17,6 +17,7 @@ document.getElementById("calendar").innerHTML = createCalendar(thisDay);
 function createCalendar(calDate) {
    var calendarHTML = "<table id='calendar_table'>";
    calendarHTML += calCaption(calDate);
+   calendarHTML += calWeekdayRow();
    calendarHTML += "</table>";
    return calendarHTML;
 }
@@ -26,4 +27,14 @@ function calCaption(calDate) {
    var thisMonth = calDate.getMonth();
    var thisYear = calDate.getFullYear();
    return "<caption>" + monthName[thisMonth] + " " + thisYear + "</caption>";
+}
+
+function calWeekdayRow() {
+   var dayName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+   var rowHTML = "<tr>";
+   for (var i = 0; i < dayName.length; i++) {
+      rowHTML += "<th class='calendar_weekdays'>" + dayName[i] + "</th>";
+   }
+   rowHTML += "</tr>";
+   return rowHTML;
 }
