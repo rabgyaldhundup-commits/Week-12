@@ -11,13 +11,14 @@
    Filename:   lht_calendar.js  
 */
 
-var thisDay = new Date("September 24, 2026");
+var thisDay = new Date();
 document.getElementById("calendar").innerHTML = createCalendar(thisDay);
 
 function createCalendar(calDate) {
    var calendarHTML = "<table id='calendar_table'>";
    calendarHTML += calCaption(calDate);
    calendarHTML += calWeekdayRow();
+   calendarHTML += calDays(calDate);
    calendarHTML += "</table>";
    return calendarHTML;
 }
@@ -37,4 +38,45 @@ function calWeekdayRow() {
    }
    rowHTML += "</tr>";
    return rowHTML;
+}
+
+function daysInMonth(calDate) {
+   var dayCount = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+   var thisYear = calDate.getFullYear();
+   var thisMonth = calDate.getMonth();
+
+   if (thisYear % 4 === 0) {
+      if ((thisYear % 100 !== 0) || (thisYear % 400 === 0)) {
+         dayCount[1] = 29;
+      }
+   }
+
+   return dayCount[thisMonth];
+}
+
+function calDays(calDate) {
+   var day = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
+   var weekDay = day.getDay();
+   var htmlCode = "<tr>";
+   for (var i = 0; i < weekDay; i++) {
+      htmlCode += "<td></td>";
+   }
+   var totalDays = daysInMonth(calDate);
+   var highlightDay = calDate.getDate();
+   for (var i = 1; i <= totalDays; i++) {
+      day.setDate(i);
+      weekDay = day.getDay();
+      if (weekDay === 0) {
+         htmlCode += "<tr>";
+      }
+      if (i === highlightDay) {
+         htmlCode += "<td class='calendar_dates' id='calendar_today'>" + i + dayEvent[i] + "</td>";
+      } else {
+         htmlCode += "<td class='calendar_dates'>" + i + dayEvent[i] + "</td>";
+      }
+      if (weekDay === 6) {
+         htmlCode += "</tr>";
+      }
+   }
+   return htmlCode;
 }
